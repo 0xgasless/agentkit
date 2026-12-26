@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Local Safe USDC payment CSV export for Ethereum and Base with exact totals and duplicate checks.
 - DexScreener API integration with comprehensive trading pair data access
 - `GetLatestTokenProfilesAction` - Retrieve the latest token profiles from DexScreener
 - `GetLatestBoostedTokensAction` - Get recently boosted tokens with boost amounts

@@ -96,6 +96,26 @@ back. All under the spending policy you set in the dashboard.
 disperse, market data (DexScreener), and more. Call `getAllAgentkitActions()`
 to enumerate the full set at runtime.
 
+### Export a USDC batch for a Safe
+
+When the funds belong to a Safe on Ethereum or Base, use the local helper instead of
+calling `disperse_tokens`. It accepts the same address and decimal amount strings.
+No wallet, model, file write or network request is involved.
+
+```ts
+import { prepareSafeUsdcCsv } from "@0xgasless/agentkit";
+
+const batch = prepareSafeUsdcCsv({ network: "base", recipients });
+// Save batch.csv locally. Keep batch.network, batch.count and batch.total for review.
+```
+
+The two-column CSV contains only `address,amount`. It does **not** encode the asset or chain.
+In [Bitpont Safe bulk payments](https://www.bitpont.com/treasury/bulk-payments/),
+select the intended Safe, matching network and native USDC, then import the file.
+Verify each address, amount, token contract and total against the original records
+before proposing anything. The helper accepts up to 500 distinct recipients and
+six decimal places. Importing the file does not sign a payment.
+
 ## Self-custody mode
 
 ```ts
