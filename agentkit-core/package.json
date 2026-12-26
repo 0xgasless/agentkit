@@ -28,7 +28,7 @@
     "dev": "bun link && concurrently \"tsc --watch\" \"tsc-alias -w\"",
     "build": "tsc --project ./tsconfig.json && tsc-alias -p ./tsconfig.json",
     "prepare": "bun run format && bun run clean && bun run build",
-    "test:smoke": "node test/platform.smoke.mjs && node test/peer-cash.smoke.mjs"
+    "test:smoke": "node test/platform.smoke.mjs && node test/peer-cash.smoke.mjs && node test/nullclear.smoke.mjs"
   },
   "dependencies": {
     "@langchain/core": "^0.3.80",

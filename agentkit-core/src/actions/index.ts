@@ -28,6 +28,8 @@ import { AuroraWhitelistAction } from "./aurora/auroraWhitelistAction";
 import { AuroraGasPolicyAction } from "./aurora/auroraGasPolicyAction";
 import { PEER_CASH_ACTIONS } from "./PeerCashAction";
 export * from "./PeerCashAction";
+import { NULLCLEAR_ACTIONS } from "./NullClearAction";
+export * from "./NullClearAction";
 import { PLATFORM_ACTIONS } from "./platform";
 export * from "./platform";
 import { TOOL_GATEWAY_ACTIONS } from "./tools";
@@ -82,6 +84,8 @@ export function getAllAgentkitActions(): AgentkitAction<ActionSchemaAny>[] {
     ...TRUST_ACTIONS,
     // Peer Cash — Base USDC to fiat, unsigned plans signed by send_transaction
     ...PEER_CASH_ACTIONS,
+    // NullClear — 7-chain pre-sign transaction firewall, token scan, and contract inspection
+    ...NULLCLEAR_ACTIONS,
     // Guarded generic HTTP (safe replacement for curl-via-terminal)
     new HttpRequestAction(),
     // TODO: DataHaven temporarily disabled due to ESM compatibility issue
